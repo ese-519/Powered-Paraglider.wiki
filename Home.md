@@ -12,7 +12,6 @@ To control our aircraft, we created a custom airframe type, within the Pixhawk e
 
 The configuration file consists of a few sections. The first is human-readable flight documentation, describing the airframe and listing its inputs and outputs, based on each actuator. The next section is vehicle-specific parameters, including gains that can be tuned for various levels of autonomous flight and control. This can include flight parameters, such as minimum and maximum airspeed, as well as PID controls. The last two sections of the configuration file list the mixer type, which is the broader class of airframe (fixed wing, helicopter, etc), and lastly, a link to the associated mixer file.
 
-[write about choice of fixed wing over helicopter mixer file type]
 
 The mixer files proved to be a significant challenge in this project. These files take in the input from the RC transmitter and transform them into the proper PWM outputs. Each actuator in the airframe requires its own block of code, where each line refers to its control output for a specific flight input (pitch, roll, etc). However, the documentation on these files is poor and their construction is arcane.  The system takes these numbers as inputs ranging from -1 to 1, and outputs them in the same scale. However, these numbers are scaled for manipulation to range from -10000 to 10000. The files are composed of several number lists in the following form:
 
